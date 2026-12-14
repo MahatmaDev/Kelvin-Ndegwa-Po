@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://capstone-project-xi-mauve.vercel.app/sitemap.xml

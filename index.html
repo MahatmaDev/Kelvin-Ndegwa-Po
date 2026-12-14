@@ -1,611 +1,535 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Kelvin Ndegwa — Full-Stack & Android Developer. BSc IT. Available for employment, internships, contracts & remote work." />
-  <meta name="theme-color" content="#090b10" />
-  <meta property="og:title" content="Kelvin Ndegwa — Full-Stack & Android Developer" />
-  <meta property="og:description" content="Building clean, fast, user-first software. Open to employment, internships, contracts & remote gigs." />
-  <title>Kelvin Ndegwa | Full-Stack & Android Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kelvin Ndegwa | Full-Stack &amp; Android Developer</title>
+  <meta name="description" content="Kelvin Ndegwa is a full-stack and Android developer in Kenya (Node.js, Express, PostgreSQL, Kotlin, Firebase). Open to full-time roles, internships and remote contracts." />
+  <meta name="author" content="Kelvin Ndegwa" />
+  <link rel="canonical" href="https://capstone-project-xi-mauve.vercel.app/" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Kelvin Ndegwa | Full-Stack &amp; Android Developer" />
+  <meta property="og:description" content="Full-stack web and Android developer. Built Lawie Sounds, a live booking platform on Node.js, Express, Supabase and Vercel." />
+  <meta property="og:url" content="https://capstone-project-xi-mauve.vercel.app/" />
+  <meta property="og:image" content="https://capstone-project-xi-mauve.vercel.app/assets/images/profile.jpg" />
+  <meta property="og:image:alt" content="Portrait of Kelvin Ndegwa" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/images/profile.jpg" />
+
+  <!-- Apply saved theme before first paint (prevents a light/dark flash) -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("kn_theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kelvin Ndegwa",
+    "jobTitle": "Full-Stack & Android Developer",
+    "url": "https://capstone-project-xi-mauve.vercel.app/",
+    "image": "https://capstone-project-xi-mauve.vercel.app/assets/images/profile.jpg",
+    "email": "mailto:ndegwak6@gmail.com",
+    "telephone": "+254711939907",
+    "address": { "@type": "PostalAddress", "addressLocality": "Nyeri", "addressCountry": "KE" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Dedan Kimathi University of Technology" },
+    "knowsAbout": ["JavaScript", "Node.js", "Express", "PostgreSQL", "Supabase", "Kotlin", "Android", "Firebase", "Tailwind CSS", "REST APIs"],
+    "sameAs": [
+      "https://www.linkedin.com/in/kelvin-ndegwa-409832289/",
+      "https://github.com/MahatmaDev"
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div class="scroll-bar" aria-hidden="true"><div class="scroll-bar__fill" id="scrollBar"></div></div>
-
-  <!-- NAV -->
+  <!-- ═══════════════ HEADER ═══════════════ -->
   <header class="header" id="top">
-    <nav class="nav" aria-label="Primary navigation">
-
-      <a class="brand" href="#top" aria-label="Kelvin Ndegwa – home">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Kelvin Ndegwa, back to top">
         <span class="brand__badge" aria-hidden="true">KN</span>
-        <span class="brand__info">
+        <span class="brand__text">
           <span class="brand__name">Kelvin Ndegwa</span>
-          <span class="brand__status"><span class="pulse" aria-hidden="true"></span>Open to work</span>
+          <span class="brand__status"><span class="status-dot" aria-hidden="true"></span>Open to work</span>
         </span>
       </a>
 
-      <button class="hamburger" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open navigation">
-        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </button>
-
-      <ul class="nav__links" id="navMenu" role="list">
+      <ul class="nav__menu" id="navMenu">
         <li><a class="nav__link" href="#about">About</a></li>
         <li><a class="nav__link" href="#skills">Skills</a></li>
         <li><a class="nav__link" href="#projects">Projects</a></li>
-        <li><a class="nav__link" href="#proof">Proof</a></li>
+        <li><a class="nav__link" href="#credentials">Credentials</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
       </ul>
 
       <div class="nav__actions">
-        <button class="btn-icon" id="themeToggle" type="button" aria-label="Toggle theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
-        <a class="btn-cv" href="assets/documents/Kelvin Ndegwa Resume.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download CV
+        <a class="btn btn--primary btn--sm" href="assets/documents/Kelvin%20Ndegwa%20Resume.pdf" download="Kelvin-Ndegwa-Resume.pdf" aria-label="Download resume (PDF)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>Resume</span>
         </a>
+        <button class="icon-btn nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
       </div>
     </nav>
   </header>
 
   <main id="main">
 
-    <!-- ═══════════════════════════════════════ HERO -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero__noise" aria-hidden="true"></div>
-      <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
-      <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="pill pill--success">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for full-time roles, internships and remote contracts
+          </p>
 
-      <div class="hero__wrap">
-        <div class="hero__left">
-          <div class="hero__tag" role="note">
-            <span class="hero__dot" aria-hidden="true"></span>
-            Available — Employment · Internship · Contract · Remote
-          </div>
-
-          <h1 class="hero__title">
-            Full-Stack<br>
-            &amp; Android<br>
-            <span class="hero__accent">Developer</span>
+          <h1 class="hero__title" id="heroTitle">
+            Kelvin Ndegwa
+            <span class="hero__role">Full-stack &amp; Android developer</span>
           </h1>
 
-          <p class="hero__sub">
-            I build clean, fast software — Android apps with Kotlin &amp; Firebase,
-            web products with HTML/CSS/JS, and backends that don't break.
-            BSc IT · 4+ years building · Nairobi, Kenya.
+          <p class="hero__lead">
+            I build web and Android products end to end, from the database schema to the last pixel.
+            My latest, <a class="link" href="https://www.lawiesounds.com" target="_blank" rel="noopener">Lawie&nbsp;Sounds</a>,
+            is a live booking platform running on Node.js, Express, Supabase (PostgreSQL) and Vercel.
           </p>
 
           <div class="hero__ctas">
-            <a class="btn btn--primary" href="#projects">See My Work <span aria-hidden="true">→</span></a>
-            <a class="btn btn--outline" href="#contact">Hire Me</a>
+            <a class="btn btn--primary" href="#projects">View my projects</a>
+            <a class="btn btn--secondary" href="#contact">Contact me</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/kelvin-ndegwa-409832289/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn
+            </a>
           </div>
 
-          <div class="hero__stats" role="list" aria-label="Key highlights">
-            <div class="stat" role="listitem">
-              <span class="stat__n">4+</span>
-              <span class="stat__l">Years building</span>
-            </div>
-            <div class="stat__divider" aria-hidden="true"></div>
-            <div class="stat" role="listitem">
-              <span class="stat__n">3</span>
-              <span class="stat__l">Shipped products</span>
-            </div>
-            <div class="stat__divider" aria-hidden="true"></div>
-            <div class="stat" role="listitem">
-              <span class="stat__n">Full-Stack</span>
-              <span class="stat__l">Android + Web</span>
-            </div>
-            <div class="stat__divider" aria-hidden="true"></div>
-            <div class="stat" role="listitem">
-              <span class="stat__n">BSc IT</span>
-              <span class="stat__l">In progress</span>
-            </div>
-          </div>
+          <dl class="facts">
+            <div class="fact"><dt>Experience</dt><dd>4+ years building</dd></div>
+            <div class="fact"><dt>Shipped</dt><dd>3 products, 1 live in production</dd></div>
+            <div class="fact"><dt>Education</dt><dd>BSc IT, final year (DeKUT)</dd></div>
+            <div class="fact"><dt>Location</dt><dd>Nyeri, Kenya · remote-ready</dd></div>
+          </dl>
         </div>
 
-        <aside class="hero__right" aria-label="Quick contact card">
-          <div class="hero__card">
-            <div class="hero__avatar" aria-hidden="true">KN</div>
-            <div class="hero__card-name">Kelvin Ndegwa</div>
-            <div class="hero__card-role">Full-Stack · Android · UX</div>
-
-            <div class="hero__card-links">
-              <a href="mailto:ndegwak6@gmail.com" class="hero__card-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                ndegwak6@gmail.com
-              </a>
-              <a href="tel:+254711939907" class="hero__card-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                +254 711 939 907
-              </a>
-              <a href="https://github.com/MahatmaDev" target="_blank" rel="noopener" class="hero__card-link">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.05c-3.2.7-3.88-1.37-3.88-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.74 1.26 3.4.96.11-.75.41-1.26.75-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.27 1.2-3.07-.12-.29-.52-1.45.12-3.02 0 0 .98-.31 3.2 1.18A11.2 11.2 0 0 1 12 6.8c.99 0 1.99.13 2.92.38 2.22-1.5 3.2-1.18 3.2-1.18.64 1.57.24 2.73.12 3.02.75.8 1.2 1.82 1.2 3.07 0 4.41-2.7 5.39-5.27 5.67.42.36.79 1.08.79 2.17v3.22c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-                github.com/MahatmaDev
-              </a>
-            </div>
-
-            <div class="hero__card-tags">
-              <span class="tag">Kotlin</span>
-              <span class="tag">Firebase</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">MVVM</span>
-              <span class="tag">REST APIs</span>
-              <span class="tag">Responsive UI</span>
-            </div>
-
-            <a class="btn btn--primary btn--full" href="#contact">Let's talk →</a>
+        <aside class="profile-card" aria-label="Contact card">
+          <img class="profile-card__photo" src="assets/images/profile.jpg" alt="Portrait of Kelvin Ndegwa" width="853" height="1280" fetchpriority="high" />
+          <div class="profile-card__body">
+            <p class="profile-card__name">Kelvin Ndegwa</p>
+            <p class="profile-card__role">Full-stack · Android · UX</p>
+            <ul class="contact-list">
+              <li><a href="mailto:ndegwak6@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                ndegwak6@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/kelvin-ndegwa-409832289/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                LinkedIn profile</a></li>
+              <li><a href="https://github.com/MahatmaDev" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.05c-3.2.7-3.88-1.37-3.88-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.74 1.26 3.4.96.11-.75.41-1.26.75-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.27 1.2-3.07-.12-.29-.52-1.45.12-3.02 0 0 .98-.31 3.2 1.18A11.2 11.2 0 0 1 12 6.8c.99 0 1.99.13 2.92.38 2.22-1.5 3.2-1.18 3.2-1.18.64 1.57.24 2.73.12 3.02.75.8 1.2 1.82 1.2 3.07 0 4.41-2.7 5.39-5.27 5.67.42.36.79 1.08.79 2.17v3.22c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+                github.com/MahatmaDev</a></li>
+              <li><a href="tel:+254711939907">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +254 711 939 907</a></li>
+            </ul>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════ ABOUT -->
-    <section id="about" class="section">
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <section class="section" id="about" aria-labelledby="aboutTitle">
       <div class="container">
-        <div class="section__head">
-          <span class="eyebrow">About</span>
-          <h2 class="section__title">Who I am &amp; what I deliver</h2>
-        </div>
+        <header class="section__head">
+          <p class="eyebrow">About</p>
+          <h2 class="section__title" id="aboutTitle">Who I am and what I deliver</h2>
+        </header>
 
-        <div class="about__grid">
-          <div class="about__bio">
+        <div class="about">
+          <div class="about__bio prose">
             <p>
-              I'm a developer finishing my BSc in Information Technology, with 4+ years of hands-on experience
-              building Android apps and web products from scratch. I work end-to-end — UI design, frontend code,
-              backend logic, and cloud integration.
+              I'm a final-year BSc Information Technology student at Dedan Kimathi University of Technology,
+              with 4+ years of hands-on experience building Android apps and web products. I work across the
+              whole stack: UX and UI, frontend code, REST APIs, databases, and deployment.
             </p>
             <p>
-              I care about two things above everything: <strong>does it work reliably</strong> and
-              <strong>is it easy to use</strong>. That's the standard I hold my own work to.
+              Two questions guide my work: <strong>does it work reliably</strong>, and <strong>is it easy to use</strong>?
+              I apply HCI principles, accessibility and performance budgets from the first wireframe, not as an afterthought.
             </p>
             <p>
-              Outside tech, I DJ professionally — which sharpened my read on audiences and timing.
-              Those instincts carry directly into how I design user flows.
+              I also DJ professionally as <em>Mahatma the DJ</em>. Reading a crowd in real time taught me to
+              design for real people under real conditions, and it gives me first-hand knowledge of the events industry I build for.
             </p>
 
-            <div class="about__lookingfor">
-              <span class="lookingfor__label">Open to</span>
-              <div class="lookingfor__items">
-                <span class="tag tag--green">Full-time employment</span>
-                <span class="tag tag--blue">Internships</span>
-                <span class="tag tag--amber">Remote contracts</span>
-                <span class="tag tag--purple">Freelance gigs</span>
-                <span class="tag tag--coral">Collaborations</span>
-              </div>
+            <div class="open-to">
+              <p class="label">Open to</p>
+              <ul class="tags">
+                <li class="tag tag--primary">Full-time roles</li>
+                <li class="tag tag--primary">Internships / attachments</li>
+                <li class="tag tag--primary">Remote contracts</li>
+                <li class="tag tag--primary">Freelance projects</li>
+              </ul>
             </div>
           </div>
 
-          <div class="about__value">
-            <h3 class="about__value-title">What I bring to your team</h3>
-            <ul class="value-list">
-              <li>
-                <span class="value-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                </span>
-                <span><strong>I ship complete work</strong> — design, build, test, deploy. Not half-finished PRs.</span>
-              </li>
-              <li>
-                <span class="value-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                </span>
-                <span><strong>Clean, maintainable code</strong> — readable by the next developer, not just me.</span>
-              </li>
-              <li>
-                <span class="value-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                </span>
-                <span><strong>UX-driven thinking</strong> — I build what users actually need, not what sounds clever.</span>
-              </li>
-              <li>
-                <span class="value-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                </span>
-                <span><strong>Fast learner</strong> — I pick up new stacks and tools quickly, and I take feedback well.</span>
-              </li>
-              <li>
-                <span class="value-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                </span>
-                <span><strong>M-Pesa / Daraja exposure</strong> — relevant for any Kenyan or East African fintech product.</span>
-              </li>
+          <div class="card about__value">
+            <h3 class="card__title">What I bring to your team</h3>
+            <ul class="checklist">
+              <li><strong>Complete delivery.</strong> I design, build, test and deploy, and I ship to production.</li>
+              <li><strong>Maintainable code.</strong> Clear structure, validation and security basics (JWT, rate limiting, Helmet).</li>
+              <li><strong>User-first UX.</strong> Mobile-first, accessible interfaces with low cognitive load.</li>
+              <li><strong>Fast learner.</strong> I pick up new stacks quickly and take feedback well.</li>
+              <li><strong>Local fintech context.</strong> Hands-on exposure to the M-Pesa Daraja API.</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════ SKILLS -->
-    <section id="skills" class="section section--alt">
+    <!-- ═══════════════ SKILLS ═══════════════ -->
+    <section class="section section--alt" id="skills" aria-labelledby="skillsTitle">
       <div class="container">
-        <div class="section__head">
-          <span class="eyebrow">Technical Skills</span>
-          <h2 class="section__title">What I build with</h2>
-        </div>
+        <header class="section__head">
+          <p class="eyebrow">Technical skills</p>
+          <h2 class="section__title" id="skillsTitle">My tech stack</h2>
+          <p class="section__sub">Every tool below is one I have used in a shipped project.</p>
+        </header>
 
-        <div class="skills__grid">
-          <div class="skill-card skill-card--featured">
-            <div class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <div class="skills">
+          <article class="card skill">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
             </div>
-            <h3>Android</h3>
-            <p>Native Android apps with real-time features and clean architecture.</p>
-            <div class="skill-tags">
-              <span class="tag">Kotlin</span>
-              <span class="tag">MVVM</span>
-              <span class="tag">Firebase</span>
-              <span class="tag">Firestore</span>
-              <span class="tag">Realtime DB</span>
-              <span class="tag">Firebase Auth</span>
-              <span class="tag">M-Pesa / Daraja</span>
-              <span class="tag">UI polish</span>
-            </div>
-          </div>
+            <h3 class="card__title">Frontend</h3>
+            <ul class="tags">
+              <li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">JavaScript (ES6+)</li>
+              <li class="tag">Tailwind CSS</li><li class="tag">Responsive design</li><li class="tag">Web accessibility</li>
+            </ul>
+          </article>
 
-          <div class="skill-card">
-            <div class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <article class="card skill">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
             </div>
-            <h3>Frontend</h3>
-            <p>Responsive, accessible web UIs — fast-loading and pixel-precise.</p>
-            <div class="skill-tags">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3</span>
-              <span class="tag">JavaScript ES6+</span>
-              <span class="tag">Responsive design</span>
-              <span class="tag">Web accessibility</span>
-              <span class="tag">Performance</span>
-            </div>
-          </div>
+            <h3 class="card__title">Backend &amp; APIs</h3>
+            <ul class="tags">
+              <li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">NestJS</li>
+              <li class="tag">REST APIs</li><li class="tag">JWT auth</li><li class="tag">Nodemailer</li>
+              <li class="tag">Helmet &amp; rate limiting</li>
+            </ul>
+          </article>
 
-          <div class="skill-card">
-            <div class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <article class="card skill">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
             </div>
-            <h3>Backend &amp; Cloud</h3>
-            <p>Cloud infrastructure, APIs, and server-side logic that scale.</p>
-            <div class="skill-tags">
-              <span class="tag">Firebase Cloud Functions</span>
-              <span class="tag">Firestore</span>
-              <span class="tag">REST APIs</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Authentication</span>
-            </div>
-          </div>
+            <h3 class="card__title">Databases &amp; cloud</h3>
+            <ul class="tags">
+              <li class="tag">PostgreSQL</li><li class="tag">Supabase</li><li class="tag">SQL migrations</li>
+              <li class="tag">Firebase Auth</li><li class="tag">Firestore</li><li class="tag">Realtime Database</li>
+              <li class="tag">Cloud Functions</li>
+            </ul>
+          </article>
 
-          <div class="skill-card">
-            <div class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <article class="card skill">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
             </div>
-            <h3>Design &amp; UX</h3>
-            <p>User flows that reduce friction and keep people moving.</p>
-            <div class="skill-tags">
-              <span class="tag">HCI principles</span>
-              <span class="tag">User flow design</span>
-              <span class="tag">Wireframing</span>
-              <span class="tag">Mobile-first</span>
-              <span class="tag">Cognitive load</span>
+            <h3 class="card__title">Mobile</h3>
+            <ul class="tags">
+              <li class="tag">Kotlin</li><li class="tag">Android</li><li class="tag">MVVM</li>
+              <li class="tag">Firebase</li><li class="tag">M-Pesa Daraja API</li>
+            </ul>
+          </article>
+
+          <article class="card skill">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/></svg>
             </div>
-          </div>
+            <h3 class="card__title">DevOps &amp; tools</h3>
+            <ul class="tags">
+              <li class="tag">Git &amp; GitHub</li><li class="tag">GitHub Actions</li><li class="tag">Docker</li>
+              <li class="tag">Vercel</li><li class="tag">ESLint</li>
+            </ul>
+          </article>
+
+          <article class="card skill">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+            </div>
+            <h3 class="card__title">UX &amp; quality</h3>
+            <ul class="tags">
+              <li class="tag">HCI principles</li><li class="tag">User flows</li><li class="tag">Wireframing</li>
+              <li class="tag">Technical SEO</li><li class="tag">Web performance</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════ PROJECTS -->
-    <section id="projects" class="section">
+    <!-- ═══════════════ PROJECTS ═══════════════ -->
+    <section class="section" id="projects" aria-labelledby="projectsTitle">
       <div class="container">
-        <div class="section__head">
-          <span class="eyebrow">Projects</span>
-          <h2 class="section__title">Work I'm proud of</h2>
-          <p class="section__sub">Built end-to-end. Click any project for full details.</p>
-        </div>
+        <header class="section__head">
+          <p class="eyebrow">Projects</p>
+          <h2 class="section__title" id="projectsTitle">Selected work</h2>
+          <p class="section__sub">Built end to end. Open a case study for the problem, my role and the engineering details.</p>
+        </header>
 
-        <div class="projects__grid">
+        <div class="projects">
+          <!-- Lawie Sounds (featured) -->
+          <article class="card project project--featured">
+            <div class="project__media">
+              <img src="assets/images/projects/lawiesounds.jpg" alt="Lawie Sounds running sound and lighting at a live event" loading="lazy" decoding="async" width="1280" height="854" />
+            </div>
+            <div class="project__body">
+              <div class="project__meta">
+                <span class="badge badge--success"><span class="status-dot" aria-hidden="true"></span>Live in production</span>
+                <span class="badge badge--accent">Featured</span>
+              </div>
+              <h3 class="project__title">Lawie Sounds: events booking platform</h3>
+              <p class="project__desc">
+                A full-stack booking platform for an events company in Nyeri, Kenya. Clients browse services,
+                build a quote in a 4-step wizard and book online. The owner manages services, bookings, offers
+                and reviews from a secure admin dashboard.
+              </p>
+              <ul class="project__points">
+                <li>Express REST API on Supabase PostgreSQL, with versioned SQL migrations</li>
+                <li>JWT and bcrypt admin authentication; Helmet, rate limiting and input validation</li>
+                <li>Structured SEO (JSON-LD, Open Graph, sitemap), lazy loading and accessible UI</li>
+              </ul>
+              <ul class="tags tags--sm" aria-label="Tech stack">
+                <li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">PostgreSQL</li><li class="tag">Supabase</li>
+                <li class="tag">Tailwind CSS</li><li class="tag">JavaScript</li><li class="tag">Docker</li><li class="tag">Vercel</li>
+              </ul>
+              <div class="project__actions">
+                <button class="btn btn--primary btn--sm" type="button" data-project="lawiesounds">Read case study</button>
+                <a class="btn btn--secondary btn--sm" href="https://www.lawiesounds.com" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">↗</span></a>
+                <a class="btn btn--ghost btn--sm" href="https://github.com/MahatmaDev/lawie-sounds-website" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
           <!-- VibeWave -->
-          <article class="project project--featured" data-project="vibewave">
-            <div class="project__header">
-              <div>
-                <span class="project__badge project__badge--android">Android App</span>
-                <h3 class="project__title">VibeWave</h3>
-                <p class="project__tagline">DJ &amp; fan engagement platform for live events</p>
-              </div>
-              <div class="project__stack-pills">
-                <span class="tag tag--small">Kotlin</span>
-                <span class="tag tag--small">Firebase</span>
-                <span class="tag tag--small">Realtime</span>
-              </div>
+          <article class="card project">
+            <div class="project__body">
+              <div class="project__meta"><span class="badge">Android app · Capstone</span></div>
+              <h3 class="project__title">VibeWave</h3>
+              <p class="project__desc">
+                A DJ and fan engagement platform for live events. Audiences request songs, vote and leave reviews,
+                and DJs manage everything in real time.
+              </p>
+              <ul class="tags tags--sm" aria-label="Tech stack">
+                <li class="tag">Kotlin</li><li class="tag">MVVM</li><li class="tag">Firestore</li><li class="tag">Firebase Auth</li><li class="tag">Daraja API</li>
+              </ul>
+              <div class="project__actions">
+                <button class="btn btn--primary btn--sm" type="button" data-project="vibewave">Read case study</button>              </div>
             </div>
-            <p class="project__desc">
-              A full Android system for live events — audiences request songs, vote, leave reviews,
-              and DJs manage everything in real time. Built on MVVM architecture with Firebase backend.
-            </p>
-            <div class="project__highlights">
-              <span>Real-time request system</span>
-              <span>Audience voting flows</span>
-              <span>M-Pesa payment exposure</span>
-            </div>
-            <button class="project__btn" type="button" data-project="vibewave">
-              View full details <span aria-hidden="true">→</span>
-            </button>
           </article>
 
-          <!-- Events Website -->
-          <article class="project" data-project="events">
-            <div class="project__header">
-              <div>
-                <span class="project__badge">Website</span>
-                <h3 class="project__title">Entertainment Services Website</h3>
-                <p class="project__tagline">Professional service platform with booking flow</p>
+          <!-- Entertainment services site -->
+          <article class="card project">
+            <div class="project__body">
+              <div class="project__meta"><span class="badge">Website</span></div>
+              <h3 class="project__title">Entertainment services website</h3>
+              <p class="project__desc">
+                A conversion-focused services site with strong visual hierarchy, a mobile-first layout and
+                clear calls to action, structured to grow into a full booking system.
+              </p>
+              <ul class="tags tags--sm" aria-label="Tech stack">
+                <li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">JavaScript</li><li class="tag">Responsive UI</li>
+              </ul>
+              <div class="project__actions">
+                <button class="btn btn--primary btn--sm" type="button" data-project="events">Read case study</button>
               </div>
             </div>
-            <p class="project__desc">
-              A conversion-focused services website with strong visual hierarchy, mobile-first layout,
-              and a structure built to scale into a full booking system.
-            </p>
-            <div class="project__highlights">
-              <span>Responsive across all devices</span>
-              <span>Strong CTA architecture</span>
-              <span>Scalable booking flow</span>
-            </div>
-            <button class="project__btn" type="button" data-project="events">
-              View full details <span aria-hidden="true">→</span>
-            </button>
-          </article>
-
-          <!-- LawieSounds -->
-          <article class="project" data-project="lawiesounds">
-            <div class="project__header">
-              <div>
-                <span class="project__badge">Website</span>
-                <h3 class="project__title">LawieSounds Brand Site</h3>
-                <p class="project__tagline">Music brand web presence &amp; fan gateway</p>
-              </div>
-            </div>
-            <p class="project__desc">
-              A polished music brand website — fast-loading, mobile-first, visually intentional.
-              Clear navigation for both fans and prospective clients.
-            </p>
-            <div class="project__highlights">
-              <span>Mobile-first design</span>
-              <span>Brand-aligned UI</span>
-              <span>Gallery &amp; contact CTA</span>
-            </div>
-            <button class="project__btn" type="button" data-project="lawiesounds">
-              View full details <span aria-hidden="true">→</span>
-            </button>
           </article>
         </div>
+
+        <p class="more-code">
+          More code on GitHub, including an
+          <a class="link" href="https://github.com/MahatmaDev/n-queens-backtracking" target="_blank" rel="noopener">N-Queens backtracking solver in Python</a>.
+          <a class="link" href="https://github.com/MahatmaDev" target="_blank" rel="noopener">View all repositories&nbsp;↗</a>
+        </p>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════ PROOF (Videos + Docs) -->
-    <section id="proof" class="section section--alt">
+    <!-- ═══════════════ CREDENTIALS ═══════════════ -->
+    <section class="section section--alt" id="credentials" aria-labelledby="credTitle">
       <div class="container">
-        <div class="section__head">
-          <span class="eyebrow">Proof of Work</span>
-          <h2 class="section__title">Presentations &amp; documents</h2>
-          <p class="section__sub">Academic videos demonstrating technical reasoning, and credentials ready to download.</p>
-        </div>
+        <header class="section__head">
+          <p class="eyebrow">Credentials</p>
+          <h2 class="section__title" id="credTitle">Education and certifications</h2>
+        </header>
 
-        <div class="proof__grid">
-          <!-- Videos column -->
-          <div class="proof__videos">
-            <h3 class="proof__subtitle">Academic Presentations</h3>
+        <div class="creds">
+          <div class="creds__col">
+            <h3 class="label">Education</h3>
+            <ol class="timeline">
+              <li class="timeline__item">
+                <p class="timeline__title">BSc Information Technology</p>
+                <p class="timeline__meta">Dedan Kimathi University of Technology · Final year (4.2)</p>
+              </li>
+              <li class="timeline__item">
+                <p class="timeline__title">Diploma in Information Technology</p>
+                <p class="timeline__meta">Dedan Kimathi University of Technology · 2022 ·
+                  <a class="link" href="assets/certifications/Diploma.pdf" target="_blank" rel="noopener">View certificate</a></p>
+              </li>
+              <li class="timeline__item">
+                <p class="timeline__title">International Computer Driving Licence (ICDL)</p>
+                <p class="timeline__meta">Aberdare Institute of Technology ·
+                  <a class="link" href="assets/certifications/icdl.pdf" target="_blank" rel="noopener">View certificate</a></p>
+              </li>
+            </ol>
 
-            <div class="video-card">
-              <div class="video-embed">
-                <iframe src="https://www.youtube.com/embed/sxtCaRPgqpI" title="VibeWave System Presentation — Innovation in IT" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-              </div>
-              <div class="video-card__info">
-                <span class="video-card__label">Technical Presentation</span>
-                <p class="video-card__title">Innovation in IT — VibeWave System</p>
-              </div>
-            </div>
-
-            <div class="video-card">
-              <div class="video-embed">
-                <iframe src="https://www.youtube.com/embed/xNfUBC8AiDc" title="African Culture &amp; Technology" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-              </div>
-              <div class="video-card__info">
-                <span class="video-card__label">Cultural Analysis</span>
-                <p class="video-card__title">African Culture &amp; Technology</p>
-              </div>
-            </div>
-
-            <div class="video-card">
-              <div class="video-embed">
-                <iframe src="https://www.youtube.com/embed/ew6E_byi7fc" title="Modern Society Challenges &amp; Solutions" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-              </div>
-              <div class="video-card__info">
-                <span class="video-card__label">Problem Solving</span>
-                <p class="video-card__title">Modern Society Challenges &amp; Solutions</p>
-              </div>
-            </div>
+            <h3 class="label label--spaced">Resume</h3>
+            <ul class="doc-list">
+              <li><a class="doc" href="assets/documents/Kelvin%20Ndegwa%20Resume.pdf" download="Kelvin-Ndegwa-Resume.pdf">
+                <span class="doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+                <span class="doc__text">Kelvin Ndegwa: resume<small>PDF · Download</small></span>
+                <span class="doc__arrow" aria-hidden="true">↓</span></a></li>
+            </ul>
           </div>
 
-          <!-- Documents column -->
-          <div class="proof__docs">
-            <h3 class="proof__subtitle">Credentials &amp; Documents</h3>
-
-            <div class="doc-group">
-              <p class="doc-group__label">Resume / CV</p>
-              <a class="doc-item" href="assets/documents/CV_English.pdf" download>
-                <div class="doc-item__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                </div>
-                <div class="doc-item__text">
-                  <span>Resume — English</span>
-                  <small>PDF · Download</small>
-                </div>
-                <svg class="doc-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              </a>
-              <a class="doc-item" href="assets/documents/CV_Kiswahili.pdf" download>
-                <div class="doc-item__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                </div>
-                <div class="doc-item__text">
-                  <span>Resume — Kiswahili</span>
-                  <small>PDF · Download</small>
-                </div>
-                <svg class="doc-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              </a>
-              <a class="doc-item" href="assets/documents/CV_Indigenous.pdf" download>
-                <div class="doc-item__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                </div>
-                <div class="doc-item__text">
-                  <span>Resume — Indigenous Language</span>
-                  <small>PDF · Download</small>
-                </div>
-                <svg class="doc-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              </a>
-            </div>
-
-            <div class="doc-group">
-              <p class="doc-group__label">Academic</p>
-              <a class="doc-item" href="assets/documents/Autobiography.pdf" download>
-                <div class="doc-item__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                </div>
-                <div class="doc-item__text">
-                  <span>Autobiographical Essay</span>
-                  <small>PDF · Download</small>
-                </div>
-                <svg class="doc-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              </a>
-            </div>
+          <div class="creds__col">
+            <h3 class="label">Certifications</h3>
+            <ul class="doc-list">
+              <li><a class="doc" href="assets/certifications/Introduction%20to%20networking%20ccna.pdf" target="_blank" rel="noopener">
+                <span class="doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.4 7 22l5-3 5 3-1.2-8.6"/></svg></span>
+                <span class="doc__text">Introduction to Networking (CCNA)<small>Certificate · PDF</small></span>
+                <span class="doc__arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="doc" href="assets/certifications/Networking.pdf" target="_blank" rel="noopener">
+                <span class="doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.4 7 22l5-3 5 3-1.2-8.6"/></svg></span>
+                <span class="doc__text">Networking Essentials<small>Certificate · PDF</small></span>
+                <span class="doc__arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="doc" href="assets/certifications/Cyber%20security%20essentials.pdf" target="_blank" rel="noopener">
+                <span class="doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.4 7 22l5-3 5 3-1.2-8.6"/></svg></span>
+                <span class="doc__text">Cybersecurity Essentials<small>Certificate · PDF</small></span>
+                <span class="doc__arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="doc" href="assets/certifications/Introduction%20to%20IOT%20and%20Digital%20Transformation.pdf" target="_blank" rel="noopener">
+                <span class="doc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.4 7 22l5-3 5 3-1.2-8.6"/></svg></span>
+                <span class="doc__text">Introduction to IoT &amp; Digital Transformation<small>Certificate · PDF</small></span>
+                <span class="doc__arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════ CONTACT -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="contact__wrap">
-          <div class="contact__left">
-            <span class="eyebrow">Contact</span>
-            <h2 class="section__title">Let's work together</h2>
-            <p class="contact__desc">
-              If you're hiring, running an internship, need a contractor, or have a project —
-              reach out. I respond within 24 hours.
-            </p>
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section class="section" id="contact" aria-labelledby="contactTitle">
+      <div class="container contact">
+        <div class="contact__intro">
+          <p class="eyebrow">Contact</p>
+          <h2 class="section__title" id="contactTitle">Let's work together</h2>
+          <p class="section__sub">
+            Hiring, running an internship programme, or need a developer for a project?
+            Reach out on any channel below. I reply within 24 hours.
+          </p>
 
-            <div class="contact__channels">
-              <a class="channel" href="mailto:ndegwak6@gmail.com">
-                <div class="channel__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                </div>
-                <div>
-                  <span class="channel__label">Email</span>
-                  <span class="channel__value">ndegwak6@gmail.com</span>
-                </div>
-              </a>
+          <ul class="channels">
+            <li><a class="channel" href="mailto:ndegwak6@gmail.com">
+              <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>
+              <span class="channel__text"><span class="channel__label">Email</span>ndegwak6@gmail.com</span></a></li>
+            <li><a class="channel" href="https://www.linkedin.com/in/kelvin-ndegwa-409832289/" target="_blank" rel="noopener">
+              <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
+              <span class="channel__text"><span class="channel__label">LinkedIn</span>Kelvin Ndegwa</span></a></li>
+            <li><a class="channel" href="https://wa.me/254711939907" target="_blank" rel="noopener">
+              <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+              <span class="channel__text"><span class="channel__label">WhatsApp</span>+254 711 939 907</span></a></li>
+            <li><a class="channel" href="https://github.com/MahatmaDev" target="_blank" rel="noopener">
+              <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.05c-3.2.7-3.88-1.37-3.88-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.74 1.26 3.4.96.11-.75.41-1.26.75-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.27 1.2-3.07-.12-.29-.52-1.45.12-3.02 0 0 .98-.31 3.2 1.18A11.2 11.2 0 0 1 12 6.8c.99 0 1.99.13 2.92.38 2.22-1.5 3.2-1.18 3.2-1.18.64 1.57.24 2.73.12 3.02.75.8 1.2 1.82 1.2 3.07 0 4.41-2.7 5.39-5.27 5.67.42.36.79 1.08.79 2.17v3.22c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></span>
+              <span class="channel__text"><span class="channel__label">GitHub</span>MahatmaDev</span></a></li>
+          </ul>
 
-              <a class="channel" href="tel:+254711939907">
-                <div class="channel__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                </div>
-                <div>
-                  <span class="channel__label">Phone / WhatsApp</span>
-                  <span class="channel__value">+254 711 939 907</span>
-                </div>
-              </a>
+          <button class="btn btn--ghost btn--sm copy-email" type="button" id="copyEmail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy email address</span>
+          </button>
+        </div>
 
-              <a class="channel" href="https://github.com/MahatmaDev" target="_blank" rel="noopener">
-                <div class="channel__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.05c-3.2.7-3.88-1.37-3.88-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.74 1.26 3.4.96.11-.75.41-1.26.75-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.27 1.2-3.07-.12-.29-.52-1.45.12-3.02 0 0 .98-.31 3.2 1.18A11.2 11.2 0 0 1 12 6.8c.99 0 1.99.13 2.92.38 2.22-1.5 3.2-1.18 3.2-1.18.64 1.57.24 2.73.12 3.02.75.8 1.2 1.82 1.2 3.07 0 4.41-2.7 5.39-5.27 5.67.42.36.79 1.08.79 2.17v3.22c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-                </div>
-                <div>
-                  <span class="channel__label">GitHub</span>
-                  <span class="channel__value">github.com/MahatmaDev</span>
-                </div>
-              </a>
-
-              <a class="channel" href="https://t.me/Mahatma_The_Deejay" target="_blank" rel="noopener">
-                <div class="channel__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.036 15.804l-.37 5.224c.53 0 .76-.228 1.035-.503l2.482-2.378 5.147 3.77c.944.522 1.613.247 1.866-.875l3.38-15.847h.001c.296-1.386-.502-1.93-1.423-1.586L1.54 9.27c-1.356.526-1.337 1.284-.23 1.63l4.82 1.505 11.2-7.064c.527-.346 1.008-.155.614.19"/></svg>
-                </div>
-                <div>
-                  <span class="channel__label">Telegram</span>
-                  <span class="channel__value">@Mahatma_The_Deejay</span>
-                </div>
-              </a>
+        <form class="card form" id="contactForm" novalidate aria-labelledby="formTitle">
+          <h3 class="card__title" id="formTitle">Send a message</h3>
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="f-name">Your name</label>
+              <input class="field__input" id="f-name" type="text" name="name" autocomplete="name" required minlength="2" aria-describedby="f-name-err" />
+              <p class="field__error" id="f-name-err" hidden>Please enter your name.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-email">Work email</label>
+              <input class="field__input" id="f-email" type="email" name="email" autocomplete="email" required aria-describedby="f-email-err" />
+              <p class="field__error" id="f-email-err" hidden>Please enter a valid email address.</p>
             </div>
           </div>
-
-          <div class="contact__right">
-            <form class="form" id="contactForm" novalidate>
-              <div class="form__row">
-                <label class="field">
-                  <span class="field__label">Your name</span>
-                  <input class="field__input" type="text" name="name" autocomplete="name" required minlength="2" placeholder="Jane Smith" />
-                </label>
-                <label class="field">
-                  <span class="field__label">Email</span>
-                  <input class="field__input" type="email" name="email" autocomplete="email" required placeholder="jane@company.com" />
-                </label>
-              </div>
-
-              <label class="field">
-                <span class="field__label">Subject</span>
-                <select class="field__input" name="subject">
-                  <option value="Employment opportunity">Employment opportunity</option>
-                  <option value="Internship offer">Internship offer</option>
-                  <option value="Contract / freelance work">Contract / freelance work</option>
-                  <option value="Collaboration">Collaboration</option>
-                  <option value="Investment / partnership">Investment / partnership</option>
-                  <option value="General inquiry">General inquiry</option>
-                </select>
-              </label>
-
-              <label class="field">
-                <span class="field__label">Message</span>
-                <textarea class="field__input" name="message" rows="5" required minlength="10" placeholder="Tell me about the opportunity or project..."></textarea>
-              </label>
-
-              <button class="btn btn--primary btn--full" type="submit">
-                Send Message <span aria-hidden="true">→</span>
-              </button>
-            </form>
+          <div class="field">
+            <label class="field__label" for="f-subject">Reason for contact</label>
+            <select class="field__input" id="f-subject" name="subject">
+              <option>Job opportunity</option>
+              <option>Internship / attachment</option>
+              <option>Contract or freelance project</option>
+              <option>Collaboration</option>
+              <option>General enquiry</option>
+            </select>
           </div>
-        </div>
+          <div class="field">
+            <label class="field__label" for="f-message">Message</label>
+            <textarea class="field__input" id="f-message" name="message" rows="5" required minlength="10" aria-describedby="f-message-err"></textarea>
+            <p class="field__error" id="f-message-err" hidden>Please write at least 10 characters.</p>
+          </div>
+          <button class="btn btn--primary btn--full" type="submit">Send message</button>
+          <p class="form__note">This opens your email app with the message filled in.</p>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- PROJECT MODAL -->
-  <dialog class="modal" id="projectModal" aria-label="Project details">
-    <div class="modal__box">
-      <button class="modal__close" id="modalClose" type="button" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© <span id="year">2026</span> Kelvin Ndegwa · Full-stack &amp; Android developer · Nyeri, Kenya</p>
+      <ul class="footer__links">
+        <li><a href="https://www.linkedin.com/in/kelvin-ndegwa-409832289/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/MahatmaDev" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:ndegwak6@gmail.com">Email</a></li>
+        <li><a href="#top">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ PROJECT DIALOG ═══════════════ -->
+  <dialog class="modal" id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal__inner">
+      <button class="icon-btn modal__close" id="modalClose" type="button" aria-label="Close case study">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
       <div id="modalContent"></div>
     </div>
   </dialog>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <div class="footer__brand">
-          <span class="brand__badge" aria-hidden="true">KN</span>
-          <span class="footer__name">Kelvin Ndegwa</span>
-        </div>
-        <p class="footer__copy">
-          Full-Stack &amp; Android Developer · Nairobi, Kenya · <span id="footerYear"></span>
-        </p>
-        <a class="footer__top" href="#top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
